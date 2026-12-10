@@ -1,0 +1,192 @@
+[
+  {
+    "source_id": "CR_BIO_ECO_001",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "¿Qué es un bosque nuboso y por qué es tan común en las zonas altas de Costa Rica?"
+      },
+      {
+        "role": "assistant",
+        "content": "Un bosque nuboso es un ecosistema montañoso húmedo caracterizado por una cobertura frecuente de nubes a nivel de la vegetación. En Costa Rica, la combinación de cadenas montañosas como la Cordillera de Tilarán y los vientos alisios cargados de humedad provenientes del Caribe obliga al aire a ascender y enfriarse, generando condensación constante que mantiene el ecosistema húmedo durante todo el año."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_002",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "Según registros de monitoreo biológico en el Parque Nacional Corcovado, se observaron huellas y avistamientos directos de jaguares (Panthera onca) en tres senderos costeros durante la estación seca. ¿Esto significa que la población total de jaguares en la península de Osa está aumentando?"
+      },
+      {
+        "role": "assistant",
+        "content": "No necesariamente. Los avistamientos directos y huellas confirman la presencia y actividad de individuos en esos senderos durante esa época, pero son observaciones puntuales. Para determinar si la población total aumenta o disminuye se requieren estimaciones poblacionales sistemáticas a largo plazo, como estudios de captura-recaptura con cámaras trampa."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_003",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "¿Cuál es la diferencia principal entre el bosque tropical seco de Guanacaste y el bosque tropical húmedo del Caribe costarricense?"
+      },
+      {
+        "role": "assistant",
+        "content": "La diferencia radica en la estacionalidad de las lluvias. El bosque tropical seco en Guanacaste experimenta una estación seca prolongada donde muchos árboles pierden sus hojas para conservar agua. En cambio, el bosque tropical húmedo del Caribe recibe precipitaciones abundantes casi todo el año, manteniendo un dosel siempre verde y mayor humedad constante."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_004",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "¿Cómo interactúan las plantas epífitas, como las bromelias y orquídeas, con los árboles en los bosques de Costa Rica?"
+      },
+      {
+        "role": "assistant",
+        "content": "Las epífitas mantienen una relación de comensalismo con los árboles hospederos. Utilizan las ramas altas únicamente como soporte físico para acceder a mayor luz solar, sin extraer nutrientes ni agua de la savia del árbol. Obtienen su humedad y minerales directamente de la lluvia, el rocío y la materia orgánica acumulada en el aire."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_005",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "Un estudio realizado entre 2018 y 2020 en la zona de amortiguamiento de Monteverde documentó una reducción en la abundancia local de ciertas ranas arborícolas tras periodos atípicos de sequía. ¿Podemos concluir que estas especies ya se extinguieron en toda Costa Rica?"
+      },
+      {
+        "role": "assistant",
+        "content": "No, la evidencia no permite esa conclusión. Los datos corresponden únicamente a una reducción local en la zona de amortiguamiento de Monteverde entre 2018 y 2020. Una disminución local tras una sequía no demuestra extinción nacional, ya que podrían persistir poblaciones en otras áreas protegidas o elevaciones del país."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_006",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "¿Qué función ecológica cumplen los corredores biológicos en Costa Rica?"
+      },
+      {
+        "role": "assistant",
+        "content": "Los corredores biológicos conectan áreas silvestres protegidas que quedaron fragmentadas por actividades humanas. Su función principal es permitir el desplazamiento seguro de fauna y la dispersión de semillas entre hábitats, lo cual mantiene el flujo genético entre poblaciones y evita el aislamiento reproductivo de las especies."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_007",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "¿Qué consecuencias provoca la fragmentación de bosques en los mamíferos arborícolas como los monos congos o cariblancos?"
+      },
+      {
+        "role": "assistant",
+        "content": "La fragmentación interrumpe la continuidad de las copas de los árboles, obligando a los monos a bajar al suelo para cruzar áreas abiertas. Esto incrementa su vulnerabilidad ante depredadores, atropellos en carreteras y electrocución en tendidos eléctricos, además de reducir su acceso a fuentes variadas de alimento."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_008",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "es",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente educativo especializado en ecología, biodiversidad y conservación ambiental en Costa Rica. Responde de forma clara, precisa y accesible basándote únicamente en evidencia científica verificable."
+      },
+      {
+        "role": "user",
+        "content": "En una evaluación rápida de dos semanas en un humedal del Pacífico Central se registraron aves migratorias, pero no se tomaron muestras de calidad del agua ni de macroinvertebrados. ¿Es suficiente esta información para declarar que el humedal está completamente sano?"
+      },
+      {
+        "role": "assistant",
+        "content": "No existe evidencia suficiente para afirmar eso. Aunque la presencia de aves migratorias es un indicador positivo de disponibilidad de hábitat temporal, un muestreo de dos semanas sin análisis físico-químicos del agua ni de bioindicadores acuáticos es demasiado limitado para evaluar la salud ecológica integral del humedal."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_009",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "en",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an educational assistant specializing in ecology, biodiversity, and environmental conservation in Costa Rica. Provide clear, accurate, and accessible explanations grounded strictly in verifiable scientific evidence."
+      },
+      {
+        "role": "user",
+        "content": "Why do mangrove ecosystems along Costa Rica's Pacific coast play such an important role in coastal conservation?"
+      },
+      {
+        "role": "assistant",
+        "content": "Mangroves act as natural buffers that absorb wave energy, reducing coastal erosion and storm surge damage. Ecologically, their submerged root systems provide critical nursery habitats that shelter juvenile fish, crustaceans, and mollusks from predators before they migrate to open marine waters."
+      }
+    ]
+  },
+  {
+    "source_id": "CR_BIO_ECO_010",
+    "category": "Biologia y Ecologia en Costa Rica",
+    "language": "en",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an educational assistant specializing in ecology, biodiversity, and environmental conservation in Costa Rica. Provide clear, accurate, and accessible explanations grounded strictly in verifiable scientific evidence."
+      },
+      {
+        "role": "user",
+        "content": "During a single nighttime survey on a Caribbean nesting beach in Costa Rica, researchers counted 45 green sea turtles laying eggs. Does this single night count represent the total nesting population for the season?"
+      },
+      {
+        "role": "assistant",
+        "content": "No, that figure is a single-night direct observation, not a seasonal population estimate. Individual sea turtles nest multiple times per season, and nesting activity fluctuates across months. Estimating total population size requires standardized monitoring across the entire nesting season and statistical modeling."
+      }
+    ]
+  }
+]
