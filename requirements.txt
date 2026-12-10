@@ -1,0 +1,10 @@
+streamlit
+fastapi
+uvicorn
+transformers
+peft
+datasets
+sentence-transformers
+chromadb
+python-dotenv
+pypdf

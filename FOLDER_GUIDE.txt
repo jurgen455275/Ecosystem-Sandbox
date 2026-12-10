@@ -1,0 +1,98 @@
+ECOSYSTEM AI ASSISTANT — FOLDER GUIDE
+======================================
+
+This archive is designed to be extracted directly into the root of your
+existing GitHub repository. It contains a lightweight folder scaffold for
+an 8-hour, four-person prototype.
+
+ROOT FILES
+----------
+
+README.md
+    Short project overview and suggested first steps.
+
+requirements.txt
+    Python dependencies for the prototype. Review package versions and add
+    any libraries your implementation actually uses.
+
+.gitignore
+    Excludes local environments, secrets, caches, generated vector stores,
+    and large model artifacts from Git.
+
+.env.example
+    Example location for environment variables. Copy to .env locally and
+    never commit real credentials.
+
+data/
+-----
+raw/
+    Original ecosystem source documents, such as PDFs, text files, and
+    permitted research materials. Keep originals unchanged where possible.
+
+processed/
+    Cleaned text, extracted document metadata, and prepared chunks used by
+    the RAG pipeline. These files can usually be regenerated from raw data.
+
+src/
+----
+rag/
+    RAG implementation: document loading/ingestion, text chunking,
+    embeddings, vector-store setup, and retrieval of relevant passages.
+
+models/
+    Shared model-loading and inference interface. Keep this interface simple
+    so the chatbot can call the selected base or fine-tuned model consistently.
+
+training/
+--------
+Fine-tuning experiment code and data preparation. Suggested files include
+prepare_dataset.py and train.py. Store small training examples here or under
+data/ as the team decides. Do not commit large checkpoints or model weights.
+
+app/
+----
+Chatbot user interface and application flow. For a quick prototype, a single
+Streamlit file such as chatbot.py is sufficient. It should call the shared
+RAG and model functions rather than duplicate their code.
+
+evaluation/
+-----------
+Test questions, reference answers, comparison scripts, and result tables.
+Use the same questions to compare the base model, RAG-enhanced model, and
+fine-tuned model where those variants are available. Record limitations.
+
+docs/
+-----
+Project notes, architecture decisions, data-source notes, experiment findings,
+and final demo/presentation material.
+
+SUGGESTED FOUR-PERSON OWNERSHIP
+-------------------------------
+
+Person 1 — Data and RAG
+    data/ and src/rag/
+
+Person 2 — Fine-tuning and model interface
+    training/ and src/models/
+
+Person 3 — Chatbot
+    app/
+
+Person 4 — Evaluation and documentation
+    evaluation/ and docs/
+
+The root-level files should be coordinated by the whole team.
+
+IMPORTANT FOR THE 8-HOUR SPRINT
+-------------------------------
+
+- Agree on function signatures between RAG, model inference, and chatbot code
+  before parallel development begins.
+- Create one small, consistent ecosystem dataset rather than collecting too
+  many documents.
+- Keep RAG and fine-tuning as separate experiments so their contributions
+  can be compared.
+- If compute time is insufficient for fine-tuning, preserve the prepared
+  dataset, training script/configuration, and clearly report that limitation.
+- Do not commit API keys, private documents, large model weights, or generated
+  vector database files.

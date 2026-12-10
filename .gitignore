@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Generated data and vector stores
+data/processed/*
+!data/processed/.gitkeep
+chroma_db/
+vector_store/
+
+# Model artifacts and checkpoints
+models/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Local outputs
+*.log
+.DS_Store
+Thumbs.db
