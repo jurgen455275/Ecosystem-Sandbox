@@ -77,9 +77,10 @@ The assistant aims to cover the following topics:
 
 ## 🖼️ Project Pitch
 
-The original project proposal, **Ecosystem Sandbox**, was proposed by Diego Obando.
+The original project proposal, **Ecosystem Sandbox**
 
-![Project Pitch](docs/pitch.png)
+<img width="1082" height="607" alt="image" src="https://github.com/user-attachments/assets/f0ce4dcd-5e31-4fc6-a4f4-dfe0f8ed6435" />
+
 
 ## 🏗️ System Architecture
 
