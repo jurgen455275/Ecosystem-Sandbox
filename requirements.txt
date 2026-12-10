@@ -1,10 +1,35 @@
+
+# Application and API
 streamlit
 fastapi
 uvicorn
+python-dotenv
+
+# Language model and fine-tuning
+torch
 transformers
 peft
 datasets
+accelerate
+trl
+
+# RAG and vector search
 sentence-transformers
+faiss-cpu
 chromadb
-python-dotenv
+
+# Data processing
+numpy
+pandas
+scikit-learn
+
+# Scientific data collection
+requests
+beautifulsoup4
+
+# Document processing
 pypdf
+pymupdf
+
+# Utilities
+tqdm
