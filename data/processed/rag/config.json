@@ -1,0 +1,17 @@
+{
+  "project": "Ecosystem Sandbox",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_dimension": 384,
+  "chunk_size": 250,
+  "chunk_overlap": 40,
+  "documents": 35,
+  "scientific_documents": 30,
+  "species_documents": 5,
+  "total_chunks": 1896,
+  "indexed_vectors": 1896,
+  "index_type": "IndexFlatIP",
+  "similarity": "cosine",
+  "normalized_embeddings": true,
+  "device": "cpu",
+  "embedding_time_seconds": 690.514943489
+}
