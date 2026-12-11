@@ -28,6 +28,14 @@ using multilingual embeddings and FAISS.
 | Chunk size | 250 tokens |
 | Chunk overlap | 40 tokens |
 | Device | cpu |
+| Minimum similarity (app default) | 0.78 |
+
+The similarity cutoff exists because e5 scores are compressed: in
+`evaluation/rag_query_statistics.csv` relevant top hits score 0.79–0.86, while
+an off-topic question ("¿Cómo reparar un motor de automóvil?") still scores
+0.756. Without a cutoff the model always receives some "evidence". The value
+rests on 10 questions and the `relevant` column of `rag_evaluation.csv` is
+not filled in yet, so it should be rechecked once relevance is labeled.
 
 ## Pipeline
 

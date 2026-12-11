@@ -15,14 +15,18 @@ env/
 .ipynb_checkpoints/
 
 # Generated data and vector stores
-data/processed/*
-!data/processed/.gitkeep
+# data/processed/ is committed on purpose: the RAG index (rag/, ~6 MB) and the
+# fine-tuning datasets were built in Colab and no script here regenerates them,
+# so the app cannot run from a fresh clone without them.
 chroma_db/
 vector_store/
 
 # Model artifacts and checkpoints
-models/
+# Anchored to the root so src/models/ is not ignored.
+/models/
 checkpoints/
+docs/qwen3_cr_eco_checkpoints/
+docs/smoke_lora_adapter/
 *.safetensors
 *.pt
 *.pth

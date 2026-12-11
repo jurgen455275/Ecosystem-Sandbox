@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 
 load_dotenv(ROOT / ".env")
 
-from src.chatbot import EcosystemChatbot
+from src.chatbot import DEFAULT_RAG_MIN_SCORE, EcosystemChatbot
 
 
 st.set_page_config(
@@ -40,6 +40,13 @@ adapter_path = (
     os.getenv("ADAPTER_PATH") or None
 )
 
+try:
+    default_min_score = float(
+        os.getenv("RAG_MIN_SCORE", DEFAULT_RAG_MIN_SCORE)
+    )
+except ValueError:
+    default_min_score = DEFAULT_RAG_MIN_SCORE
+
 st.title("🌿 Ecosystem Sandbox")
 
 st.caption(
@@ -51,11 +58,13 @@ with st.sidebar:
 
     st.header("Configuration")
 
-    st.write(
-        "Fine-tuned model"
-        if adapter_path
-        else "Qwen3 Base Model"
-    )
+    if adapter_path:
+        st.write(f"Fine-tuned model: `{adapter_path}`")
+    else:
+        st.warning(
+            "ADAPTER_PATH is not set: running the Qwen3 base model "
+            "without the fine-tuned adapter."
+        )
 
     use_rag = st.toggle(
         "Enable scientific RAG",
@@ -67,6 +76,19 @@ with st.sidebar:
         min_value=1,
         max_value=5,
         value=3
+    )
+
+    min_score = st.slider(
+        "Minimum similarity",
+        min_value=0.70,
+        max_value=0.90,
+        value=min(max(default_min_score, 0.70), 0.90),
+        step=0.005,
+        format="%.3f",
+        help=(
+            "Fragments below this cosine similarity are discarded. "
+            "If none pass, the model is told there is no evidence."
+        )
     )
 
     max_tokens = st.slider(
@@ -135,7 +157,7 @@ def display_sources(sources):
         for i, source in enumerate(sources, 1):
 
             st.write(
-                f"[Source {i}] {source['title']}"
+                f"[Source {i}] {source.get('title') or 'Untitled'}"
             )
 
             url = source.get("url")
@@ -201,10 +223,17 @@ if question:
                 use_rag=use_rag,
                 top_k=top_k,
                 history=history,
-                max_new_tokens=max_tokens
+                max_new_tokens=max_tokens,
+                min_score=min_score
             )
 
         st.markdown(result["answer"])
+
+        if use_rag and not result["sources"]:
+            st.caption(
+                "No fragment passed the similarity cutoff; "
+                "the answer has no retrieved evidence."
+            )
 
         display_sources(result["sources"])
 

@@ -135,7 +135,7 @@ The following scientific and institutional repositories have been identified as 
 
 Only relevant content with compatible usage permissions will be incorporated into the project.
 
-The final list of collected sources, licenses, and metadata will be documented in `data/sources.csv`.
+The documents actually indexed, with their licenses and metadata, are listed in `docs/Referencias.md` and audited in `data/processed/rag/corpus_audit.csv`.
 
 ## 📊 Dataset
 
@@ -205,7 +205,7 @@ The model was selected because of its relatively small parameter count and suita
 | Pandas | Data processing |
 | NumPy | Numerical operations |
 | Scikit-learn | Evaluation and fallback retrieval |
-| Gradio | Interactive chatbot interface |
+| Streamlit | Interactive chatbot interface |
 | GitHub | Version control and documentation |
 | Hugging Face Hub | Model distribution |
 
@@ -237,11 +237,21 @@ The project follows a 10-hour development schedule.
 
 ## 🤗 Hugging Face Model
 
-The fine-tuned model will be published on Hugging Face.
+The LoRA adapter is published on Hugging Face.
 
-**Model URL:** Pending publication.
+**Adapter URL:** [GramatikL/qwen3-0.6b-cr-eco-lora](https://huggingface.co/GramatikL/qwen3-0.6b-cr-eco-lora). The files are in the `qwen3-0.6b-cr-eco-lora/` subfolder of the repo, so load it with `subfolder="qwen3-0.6b-cr-eco-lora"`.
 
 **Base model:** [Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B)
+
+## ▶️ Running the Chatbot
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # sets ADAPTER_PATH; without it the base model runs
+streamlit run app/streamlit_app.py
+```
+
+Run the command from the repository root. The app opens at http://localhost:8501. The sidebar lets you turn RAG on and off and set the number of fragments and the minimum similarity (default 0.78, from `RAG_MIN_SCORE`).
 
 ## 👨‍💻 Team Members
 

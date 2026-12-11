@@ -1,8 +1,5 @@
-
-# Application and API
+# Application
 streamlit
-fastapi
-uvicorn
 python-dotenv
 
 # Language model and fine-tuning
@@ -10,13 +7,12 @@ torch
 transformers
 peft
 datasets
-accelerate
+accelerate>=1.1.0
 trl
 
 # RAG and vector search
 sentence-transformers
 faiss-cpu
-chromadb
 
 # Data processing
 numpy
