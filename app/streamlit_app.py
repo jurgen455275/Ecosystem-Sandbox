@@ -23,11 +23,12 @@ st.set_page_config(
 
 
 @st.cache_resource
-def load_chatbot(model_name, adapter_path):
+def load_chatbot(model_name, adapter_path, enable_rag):
 
     return EcosystemChatbot(
         model_name=model_name,
-        adapter_path=adapter_path
+        adapter_path=adapter_path,
+        enable_rag=enable_rag
     )
 
 
@@ -46,6 +47,12 @@ try:
     )
 except ValueError:
     default_min_score = DEFAULT_RAG_MIN_SCORE
+
+# RAG_ENABLED=false in .env turns RAG off for the whole app: the retriever
+# is not loaded and the sidebar controls are disabled.
+rag_available = os.getenv("RAG_ENABLED", "true").strip().lower() not in (
+    "0", "false", "no", "off"
+)
 
 st.title("🌿 Ecosystem Sandbox")
 
@@ -66,16 +73,21 @@ with st.sidebar:
             "without the fine-tuned adapter."
         )
 
+    if not rag_available:
+        st.info("RAG is off: RAG_ENABLED=false in .env.")
+
     use_rag = st.toggle(
         "Enable scientific RAG",
-        value=True
+        value=rag_available,
+        disabled=not rag_available
     )
 
     top_k = st.slider(
         "Retrieved fragments",
         min_value=1,
         max_value=5,
-        value=3
+        value=3,
+        disabled=not use_rag
     )
 
     min_score = st.slider(
@@ -85,6 +97,7 @@ with st.sidebar:
         value=min(max(default_min_score, 0.70), 0.90),
         step=0.005,
         format="%.3f",
+        disabled=not use_rag,
         help=(
             "Fragments below this cosine similarity are discarded. "
             "If none pass, the model is told there is no evidence."
@@ -110,7 +123,8 @@ with st.spinner("Loading AI models..."):
 
     chatbot = load_chatbot(
         model_name,
-        adapter_path
+        adapter_path,
+        rag_available
     )
 
 
@@ -118,23 +132,30 @@ with st.sidebar:
 
     st.divider()
 
-    st.header("Knowledge Base")
+    if chatbot.rag is not None:
 
-    config = chatbot.rag.config
+        st.header("Knowledge Base")
 
-    st.metric(
-        "Documents",
-        config.get("documents", "N/A")
-    )
+        config = chatbot.rag.config
 
-    st.metric(
-        "Scientific fragments",
-        config.get("total_chunks", "N/A")
-    )
+        st.metric(
+            "Documents",
+            config.get("documents", "N/A")
+        )
 
-    st.metric(
-        "Embedding dimensions",
-        config.get("embedding_dimension", "N/A")
+        st.metric(
+            "Scientific fragments",
+            config.get("total_chunks", "N/A")
+        )
+
+        st.metric(
+            "Embedding dimensions",
+            config.get("embedding_dimension", "N/A")
+        )
+
+    st.caption(
+        "Adapter loaded: "
+        + ("yes" if chatbot.adapter_loaded else "no")
     )
 
     st.caption(
@@ -185,6 +206,9 @@ for message in st.session_state.messages:
 
         st.markdown(message["content"])
 
+        if message.get("mode"):
+            st.caption(message["mode"])
+
         display_sources(
             message.get("sources", [])
         )
@@ -229,7 +253,15 @@ if question:
 
         st.markdown(result["answer"])
 
-        if use_rag and not result["sources"]:
+        # What this answer actually used, as reported by ask()
+        mode = (
+            f"RAG: {'on' if result['rag_enabled'] else 'off'} · "
+            f"fine-tuned adapter: "
+            f"{'yes' if result['adapter_loaded'] else 'no'}"
+        )
+        st.caption(mode)
+
+        if result["rag_enabled"] and not result["sources"]:
             st.caption(
                 "No fragment passed the similarity cutoff; "
                 "the answer has no retrieved evidence."
@@ -257,5 +289,6 @@ if question:
     st.session_state.messages.append({
         "role": "assistant",
         "content": result["answer"],
-        "sources": result["sources"]
+        "sources": result["sources"],
+        "mode": mode
     })

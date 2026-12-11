@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ecosystem Sandbox – 3 slides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+  :root {
+    --dark: #12261E;      /* forest night */
+    --light: #F4F1E8;     /* paper */
+    --gold: #E0A526;      /* golden toad */
+    --green: #2F7A55;     /* canopy */
+    --ink: #1C2B24;
+    --soft: #4A5A52;      /* body text on light */
+    --soft-dark: #C9D8CF; /* body text on dark */
+    --line: #D8D2C2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #2A2F2C; }
+  body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+
+  /* Each slide is a fixed 1920×1080 canvas, scaled to the window by the script */
+  .frame { width: 100vw; display: flex; justify-content: center; padding: 24px 0; }
+  .slide {
+    width: 1920px; height: 1080px; padding: 112px 128px;
+    position: relative; overflow: hidden; transform-origin: top left;
+    display: flex; flex-direction: column;
+  }
+  .holder { position: relative; }
+
+  h1, h2, h3, .num { font-family: 'Space Grotesk', Arial, sans-serif; }
+  .eyebrow { font-size: 24px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h2 { font-size: 56px; line-height: 1.1; font-weight: 700; margin-top: 16px; max-width: 1500px; }
+  h3 { font-size: 32px; line-height: 1.2; font-weight: 600; }
+  p, li, td, th { font-size: 26px; line-height: 1.45; }
+  .small { font-size: 24px; }
+  .footer {
+    position: absolute; left: 128px; right: 128px; bottom: 56px;
+    display: flex; justify-content: space-between; font-size: 24px;
+  }
+
+  /* ---------- Slide 1: cover ---------- */
+  .s1 { background: var(--dark); color: var(--light); }
+  .s1 { padding-top: 96px; }
+  .s1 h1 { font-size: 88px; line-height: 1.05; font-weight: 700; margin-top: 18px; max-width: 1300px; }
+  .s1 .lede { font-size: 30px; line-height: 1.35; color: var(--soft-dark); margin-top: 22px; max-width: 1180px; }
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin-top: 44px; }
+  .step {
+    flex: 1; background: #1B3529; border: 2px solid #2C4C3C; border-radius: 18px;
+    padding: 28px 28px 30px;
+  }
+  .step .tag { font-size: 24px; font-weight: 600; color: var(--gold); }
+  .step h3 { color: var(--light); margin-top: 10px; }
+  .step p { font-size: 24px; color: var(--soft-dark); margin-top: 10px; line-height: 1.4; }
+  .arrow { width: 56px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 40px; font-family: 'Space Grotesk', Arial, sans-serif; }
+  .stats { display: flex; gap: 64px; margin-top: 40px; }
+  .stat .num { font-size: 56px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .stat p { font-size: 24px; color: var(--soft-dark); margin-top: 8px; max-width: 360px; }
+  .s1 .footer { color: #8FA89A; }
+
+  /* ---------- Slide 2: what fine-tuning did ---------- */
+  .s2 { background: var(--light); }
+  .s2 h2 { color: var(--ink); }
+  .question { margin-top: 28px; font-size: 28px; color: var(--soft); }
+  .question b { color: var(--ink); }
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 32px; table-layout: fixed; }
+  .cmp th {
+    text-align: left; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700;
+    padding: 0 24px 16px; border-bottom: 3px solid var(--ink);
+  }
+  .cmp th:first-child, .cmp td:first-child { width: 290px; padding-left: 0; }
+  .cmp td { padding: 18px 24px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); font-size: 25px; }
+  .cmp td:first-child { font-weight: 600; color: var(--ink); }
+  .cmp .best { background: #E6EFE8; color: var(--ink); }
+  .cmp th.best { background: var(--green); color: var(--light); border-bottom-color: var(--green); padding-top: 14px; }
+  .verdict { margin-top: auto; display: flex; gap: 40px; align-items: stretch; }
+  .verdict div { flex: 1; border-left: 6px solid var(--gold); padding: 4px 0 4px 24px; }
+  .verdict div.g { border-left-color: var(--green); }
+  .verdict p { font-size: 26px; color: var(--soft); }
+  .verdict b { color: var(--ink); }
+  .s2 .footer { color: var(--soft); }
+
+  /* ---------- Slide 3: fixing hallucinations ---------- */
+  .s3 { background: #E9EFE9; }
+  .cols { display: flex; gap: 48px; margin-top: 32px; }
+  .left { flex: 1.15; display: flex; flex-direction: column; gap: 24px; }
+  .right { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+  .ba { background: #FBFAF5; border-radius: 18px; padding: 26px 30px; }
+  .ba .q { font-size: 24px; font-weight: 600; color: var(--green); }
+  .ba .row { display: flex; gap: 16px; margin-top: 12px; }
+  .ba .lab { flex: 0 0 96px; font-size: 24px; font-weight: 600; padding-top: 1px; }
+  .ba .lab.bad { color: #A4461F; }
+  .ba .lab.good { color: var(--green); }
+  .ba .row p { font-size: 25px; color: var(--soft); line-height: 1.4; }
+  .box { background: var(--dark); color: var(--light); border-radius: 18px; padding: 28px 32px; }
+  .box h3 { color: var(--gold); font-size: 28px; }
+  .box ul { list-style: none; margin-top: 14px; }
+  .box li { font-size: 24px; line-height: 1.4; color: var(--soft-dark); padding-left: 26px; position: relative; margin-top: 8px; }
+  .box li::before { content: "–"; position: absolute; left: 0; color: var(--gold); }
+  .box li b { color: var(--light); font-weight: 600; }
+  .next { background: var(--gold); color: var(--dark); border-radius: 18px; padding: 26px 32px; }
+  .next h3 { font-size: 28px; }
+  .next ol { margin-top: 10px; padding-left: 30px; }
+  .next li { font-size: 24px; line-height: 1.4; margin-top: 4px; }
+  .s3 .footer { color: var(--soft); }
+
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { background: none; }
+    .frame { padding: 0; width: auto; display: block; }
+    .holder { width: auto !important; height: auto !important; }
+    .slide { transform: none !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== SLIDE 1 ===================== -->
+<div class="frame"><div class="holder">
+<section class="slide s1" id="cover">
+  <p class="eyebrow">CRBDS 2026 Hackathon · Ecosystem Sandbox</p>
+  <h1>What’s going on in this ecosystem?</h1>
+  <p class="lede">An educational chatbot about the ecology and biodiversity of Costa Rica, built on a small open model that runs on a laptop CPU.</p>
+
+  <div class="pipeline">
+    <div class="step">
+      <p class="tag">1 · Question</p>
+      <h3>In Spanish, from students, tourists or researchers</h3>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <p class="tag">2 · Hybrid retrieval</p>
+      <h3>Finds the evidence</h3>
+      <p>Keywords + multilingual embeddings over 29 documents (1 695 fragments)</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <p class="tag">3 · Qwen3-0.6B + LoRA</p>
+      <h3>Explains it simply</h3>
+      <p>Fine-tuned for a Spanish, educational, Costa Rican voice</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <p class="tag">4 · Answer</p>
+      <h3>With cited sources</h3>
+      <p>Streamlit app shows the sources and their similarity</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><p class="num">190</p><p>training conversations</p></div>
+    <div class="stat"><p class="num">0.19 %</p><p>of the model’s parameters trained (LoRA)</p></div>
+    <div class="stat"><p class="num">0 GPUs</p><p>trained and served on CPU</p></div>
+  </div>
+
+  <div class="footer"><span>Jurgen Herrera Alfaro (UNA) · proposal by Diego Obando</span><span>1 / 3</span></div>
+</section>
+</div></div>
+
+<!-- ===================== SLIDE 2 ===================== -->
+<div class="frame"><div class="holder">
+<section class="slide s2" id="finetuning">
+  <p class="eyebrow" style="color: var(--green);">What the fine-tuning did</p>
+  <h2>Fine-tuning changed how the model talks. Retrieval supplies the facts.</h2>
+  <p class="question">Test question: <b>“¿Hay un sapo dorado en Costa Rica?”</b> (Is there a golden toad in Costa Rica?)</p>
+
+  <table class="cmp">
+    <tr>
+      <th></th>
+      <th>Base Qwen3-0.6B</th>
+      <th>+ LoRA adapter</th>
+      <th class="best">+ LoRA + RAG</th>
+    </tr>
+    <tr>
+      <td>Language</td>
+      <td>Answers in English</td>
+      <td>Spanish</td>
+      <td class="best">Spanish</td>
+    </tr>
+    <tr>
+      <td>Tone</td>
+      <td>Encyclopedic, overconfident</td>
+      <td>Short, educational, Costa Rican focus</td>
+      <td class="best">Same, with citations</td>
+    </tr>
+    <tr>
+      <td>Facts</td>
+      <td>Invented: a “<i>Rana goldfish</i>”, “the islands of Costa Rica”</td>
+      <td>Vague: “Sí, hay un sapo dorado”, no word that it is extinct</td>
+      <td class="best">Monteverde cloud forest, about 1 500 m, endemic [Source 1]</td>
+    </tr>
+    <tr>
+      <td>Admits gaps</td>
+      <td>No</td>
+      <td>No</td>
+      <td class="best">Sometimes</td>
+    </tr>
+  </table>
+
+  <div class="verdict">
+    <div><p><b>Style goal met.</b> 190 examples, 2 epochs on CPU; loss 2.56 → 2.25. Published on Hugging Face.</p></div>
+    <div class="g"><p><b>Knowledge goal not met.</b> A 0.6B model can’t store the facts, so the app keeps RAG on.</p></div>
+  </div>
+
+  <div class="footer"><span>Adapter: GramatikL/qwen3-0.6b-cr-eco-lora</span><span>2 / 3</span></div>
+</section>
+</div></div>
+
+<!-- ===================== SLIDE 3 ===================== -->
+<div class="frame"><div class="holder">
+<section class="slide s3" id="fixes">
+  <p class="eyebrow" style="color: var(--green);">Fixing hallucinations</p>
+  <h2>Most wrong answers came from the evidence, not the model</h2>
+
+  <div class="cols">
+    <div class="left">
+      <div class="ba">
+        <p class="q">“¿Existe una rana dorada?”</p>
+        <div class="row"><span class="lab bad">Before</span><p>Called the scarlet macaw (<i>Ara macao</i>) a frog: a generic GBIF record matched every “Costa Rica” question</p></div>
+        <div class="row"><span class="lab good">After</span><p>Macaw records only when the species is named; golden toad fact sheet now indexed</p></div>
+      </div>
+      <div class="ba">
+        <p class="q">“¿Qué animales hay en la Región Huetar Norte?”</p>
+        <div class="row"><span class="lab bad">Before</span><p>Invented towns and called poison-dart frogs “ticks”; the evidence was Mexican orchids</p></div>
+        <div class="row"><span class="lab good">After</span><p>Caño Negro, Maquenque and the gar fish (pez gaspar), cited from the SINAC wetland guide</p></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="box">
+        <h3>What changed</h3>
+        <ul>
+          <li><b>Corpus curated:</b> 12 off-topic papers and 3 interviews out, 6 Costa Rican sources in</li>
+          <li><b>Hybrid search:</b> BM25 keywords + embeddings, merged by rank</li>
+          <li><b>Relevance cutoff</b> (0.82 cosine): off-topic questions get no evidence</li>
+          <li><b>Prompt:</b> check relevance first; no repeat loops or leaks from earlier answers</li>
+        </ul>
+      </div>
+      <div class="next">
+        <h3>Next</h3>
+        <ol>
+          <li>Score held-out questions with a 0–6 rubric</li>
+          <li>Retrain on RAG-format examples, including “no evidence” cases</li>
+          <li>Clear source licenses, then publish the index</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Ecosystem Sandbox · CRBDS 2026</span><span>3 / 3</span></div>
+</section>
+</div></div>
+
+<script>
+  // Scale each 1920×1080 slide to the window width; arrow keys move between slides.
+  function fit() {
+    const w = Math.min(window.innerWidth - 48, 1920);
+    const s = w / 1920;
+    document.querySelectorAll('.holder').forEach(h => {
+      h.style.width = (1920 * s) + 'px';
+      h.style.height = (1080 * s) + 'px';
+      h.firstElementChild.style.transform = 'scale(' + s + ')';
+    });
+  }
+  window.addEventListener('resize', fit);
+  fit();
+  document.addEventListener('keydown', e => {
+    const slides = [...document.querySelectorAll('.frame')];
+    const cur = slides.findIndex(f => f.getBoundingClientRect().top > -10);
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) {
+      e.preventDefault(); slides[Math.min(cur + 1, slides.length - 1)].scrollIntoView({behavior: 'smooth'});
+    }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+      e.preventDefault(); slides[Math.max(cur - 1, 0)].scrollIntoView({behavior: 'smooth'});
+    }
+  });
+</script>
+</body>
+</html>

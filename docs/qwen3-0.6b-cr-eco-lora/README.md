@@ -2,206 +2,185 @@
 base_model: Qwen/Qwen3-0.6B
 library_name: peft
 pipeline_tag: text-generation
+license: apache-2.0
+language:
+- es
 tags:
 - base_model:adapter:Qwen/Qwen3-0.6B
 - lora
+- peft
 - transformers
+- ecology
+- biodiversity
+- costa-rica
+- education
 ---
 
-# Model Card for Model ID
+# Qwen3-0.6B Costa Rica Ecology LoRA (`qwen3-0.6b-cr-eco-lora`)
 
-<!-- Provide a quick summary of what the model is/does. -->
+A LoRA adapter for [Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B). It turns the base model into a short-answer educational
+assistant about the ecology and biodiversity of Costa Rica, in Spanish.
 
+It was built for the **Ecosystem Sandbox** chatbot at the Costa Rica Big Data School 2026 (CRBDS 2026) Hackathon. In that chatbot it
+is used together with a retrieval (RAG) knowledge base of scientific documents.
 
+> **Use it with RAG.** The fine-tuning changed *how* the model answers (Spanish, educational tone, Costa Rican focus). It did **not**
+> add reliable knowledge. On its own, the model still states wrong facts with confidence. See [Evaluation](#evaluation).
 
 ## Model Details
 
-### Model Description
+| | |
+|---|---|
+| Base model | Qwen/Qwen3-0.6B (597 M parameters) |
+| Adapter type | LoRA (PEFT 0.22) |
+| Trainable parameters | 1 146 880 (0.19 %) |
+| Language | Spanish |
+| Domain | Ecology, biodiversity, conservation and climate of Costa Rica |
+| Developed by | Jurgen Herrera Alfaro (UNA), from the *Ecosystem Sandbox* proposal by Diego Obando |
+| Context | CRBDS 2026 Hackathon (CeNAT / CNCA) |
 
-<!-- Provide a longer summary of what this model is. -->
+## How to Use
 
+The adapter files are in the `qwen3-0.6b-cr-eco-lora/` subfolder of this repository. With PEFT 0.22,
+`PeftModel.from_pretrained(..., subfolder=...)` fails with *"Can't find weights"*, because PEFT looks for the weights at the repo root.
+Download the subfolder first and load it from disk:
 
+```python
+import torch
+from huggingface_hub import snapshot_download
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
-- **Developed by:** [More Information Needed]
-- **Funded by [optional]:** [More Information Needed]
-- **Shared by [optional]:** [More Information Needed]
-- **Model type:** [More Information Needed]
-- **Language(s) (NLP):** [More Information Needed]
-- **License:** [More Information Needed]
-- **Finetuned from model [optional]:** [More Information Needed]
+BASE = "Qwen/Qwen3-0.6B"
+REPO = "GramatikL/qwen3-0.6b-cr-eco-lora"
+SUB = "qwen3-0.6b-cr-eco-lora"
 
-### Model Sources [optional]
+adapter_dir = snapshot_download(REPO, allow_patterns=[f"{SUB}/*"]) + f"/{SUB}"
 
-<!-- Provide the basic links for the model. -->
+tokenizer = AutoTokenizer.from_pretrained(BASE)
+model = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float32)
+model = PeftModel.from_pretrained(model, adapter_dir).eval()
 
-- **Repository:** [More Information Needed]
-- **Paper [optional]:** [More Information Needed]
-- **Demo [optional]:** [More Information Needed]
+# Use this exact system prompt: it is the one used in training.
+SYSTEM = (
+    "Eres un chatbot educativo especializado en ecología y biodiversidad de Costa Rica. "
+    "Explica conceptos científicos en español sencillo, reconoce las limitaciones de la "
+    "evidencia y evita inventar información."
+)
 
-## Uses
+messages = [
+    {"role": "system", "content": SYSTEM},
+    {"role": "user", "content": "¿Qué es un bosque nuboso?"},
+]
+prompt = tokenizer.apply_chat_template(
+    messages, tokenize=False, add_generation_prompt=True,
+    enable_thinking=False,   # trained without Qwen3's thinking mode
+)
+inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
 
-<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->
+with torch.inference_mode():
+    out = model.generate(
+        **inputs,
+        max_new_tokens=300,
+        do_sample=False,
+        repetition_penalty=1.1,
+        eos_token_id=[tokenizer.convert_tokens_to_ids("<|im_end|>"), tokenizer.eos_token_id],
+    )
+print(tokenizer.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True))
+```
 
-### Direct Use
+Recommendations:
 
-<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->
+- **Keep the system prompt above unchanged.** The adapter learned its behavior with that text.
+- **Pass `enable_thinking=False`** to the chat template.
+- **Use greedy decoding with stop tokens.** Without `<|im_end|>` as a stop token, the model can keep generating until `max_new_tokens`.
+- **Provide evidence in the prompt (RAG)** for factual questions.
 
-[More Information Needed]
+The Ecosystem Sandbox app sends it in this format:
 
-### Downstream Use [optional]
+```
+Evidencia científica:
+[Source 1]
+Title: ...
+Content: ...
 
-<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->
+Pregunta:
+...
+```
 
-[More Information Needed]
+Note that the adapter never saw this format during training.
 
-### Out-of-Scope Use
+## Training
 
-<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->
+### Data
 
-[More Information Needed]
+- **Size:** 190 single-turn conversations in Spanish (system, user, assistant).
+- **Sources:**
+  - Scientific documents.
+  - Material on Costa Rican biodiversity and climate change.
+  - Interviews with naturalists and conservationists.
+- **Format:** `{"messages": [system, user, assistant]}` in JSONL. The system message is always the prompt above.
+- **Length:** 156 to 370 tokens per example (average 260). None were truncated at the 512-token limit.
+- **Held-out set:** 25 further examples were kept out of training.
 
-## Bias, Risks, and Limitations
+### Procedure
 
-<!-- This section is meant to convey both technical and sociotechnical limitations. -->
+Supervised fine-tuning with **loss masking**: only the assistant tokens count toward the loss, and prompt labels are set to -100.
 
-[More Information Needed]
+| Setting | Value |
+|---|---|
+| LoRA rank / alpha / dropout | 8 / 16 / 0.05 |
+| Target modules | `q_proj`, `v_proj` |
+| Epochs | 2 (24 steps per epoch, 48 steps) |
+| Batch size | 2 × gradient accumulation 4 = 8 |
+| Learning rate | 2e-4, cosine schedule, warmup ≈ 5 % |
+| Max sequence length | 512 tokens |
+| Precision / hardware | float32 on CPU |
 
-### Recommendations
-
-<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->
-
-Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.
-
-## How to Get Started with the Model
-
-Use the code below to get started with the model.
-
-[More Information Needed]
-
-## Training Details
-
-### Training Data
-
-<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->
-
-[More Information Needed]
-
-### Training Procedure
-
-<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->
-
-#### Preprocessing [optional]
-
-[More Information Needed]
-
-
-#### Training Hyperparameters
-
-- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->
-
-#### Speeds, Sizes, Times [optional]
-
-<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->
-
-[More Information Needed]
+The training loss went from **2.56** (step 5) to **2.25** (step 45). That is a modest decrease, consistent with a small dataset and a
+low-rank adapter.
 
 ## Evaluation
 
-<!-- This section describes the evaluation protocols and provides the results. -->
+There is no quantitative score yet. A 0–6 rubric (accuracy, recognizing the limits of evidence, clarity) is planned on the held-out
+questions. The comparison below is a qualitative test of the same questions in three setups.
 
-### Testing Data, Factors & Metrics
+| | Base model | This adapter, no RAG | This adapter + RAG |
+|---|---|---|---|
+| Language | Answers Spanish questions in English | Spanish | Spanish |
+| Tone | Encyclopedic, very confident | Short, educational, Costa Rican focus | Same, with source citations |
+| Facts | Invented (e.g. a "*Rana goldfish*", "the islands of Costa Rica") | Vague and partly wrong (says the golden toad lives in Costa Rica, without noting it is extinct) | Correct where the evidence covers the question (golden toad: Monteverde, about 1500 m, endemic) |
+| Admits lack of knowledge | No | No | Only sometimes |
 
-#### Testing Data
+**Conclusion:** the adapter achieves the style goal: Spanish, simple educational explanations, and a Costa Rican framing. It does not
+make the model a reliable source of facts. It also did not teach the model to say "I don't know". A 0.6B model trained on 190 examples
+cannot store that knowledge, so factual accuracy has to come from retrieval.
 
-<!-- This should link to a Dataset Card if possible. -->
+## Limitations
 
-[More Information Needed]
+- **Hallucinations.** Without evidence in the prompt, the model invents species, places and facts.
+- **Source mixing.** With RAG, it can attribute information from one source to the place or species asked about. For example, it
+  described fauna from a Nicoya Peninsula list as fauna of the Huetar Norte region.
+- **Closing offers.** It often ends with an off-topic offer ("¿Quieres saber…?"). The Ecosystem Sandbox app removes these.
+- **Coverage.** The training data is small and focuses on Costa Rica. Performance on other regions or topics is not evaluated.
+- **Use.** It is an educational prototype. It is not a source for scientific, conservation or policy decisions.
 
-#### Factors
+## Future Work
 
-<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->
+- Train on examples in the RAG format, including cases with irrelevant evidence where the expected answer says that the evidence does
+  not cover the question.
+- Score the held-out set with the 0–6 rubric.
+- Compare with Qwen3-1.7B.
 
-[More Information Needed]
+## License
 
-#### Metrics
+The adapter weights are released under Apache-2.0, the same license as the base model.
 
-<!-- These are the evaluation metrics being used, ideally with a description of why. -->
+Part of the training conversations was derived from third-party material: interviews and published texts. That material keeps its
+original rights. The training dataset is not published in this repository.
 
-[More Information Needed]
-
-### Results
-
-[More Information Needed]
-
-#### Summary
-
-
-
-## Model Examination [optional]
-
-<!-- Relevant interpretability work for the model goes here -->
-
-[More Information Needed]
-
-## Environmental Impact
-
-<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->
-
-Carbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).
-
-- **Hardware Type:** [More Information Needed]
-- **Hours used:** [More Information Needed]
-- **Cloud Provider:** [More Information Needed]
-- **Compute Region:** [More Information Needed]
-- **Carbon Emitted:** [More Information Needed]
-
-## Technical Specifications [optional]
-
-### Model Architecture and Objective
-
-[More Information Needed]
-
-### Compute Infrastructure
-
-[More Information Needed]
-
-#### Hardware
-
-[More Information Needed]
-
-#### Software
-
-[More Information Needed]
-
-## Citation [optional]
-
-<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->
-
-**BibTeX:**
-
-[More Information Needed]
-
-**APA:**
-
-[More Information Needed]
-
-## Glossary [optional]
-
-<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->
-
-[More Information Needed]
-
-## More Information [optional]
-
-[More Information Needed]
-
-## Model Card Authors [optional]
-
-[More Information Needed]
-
-## Model Card Contact
-
-[More Information Needed]
-### Framework versions
+## Framework Versions
 
 - PEFT 0.22.0
+- Transformers 5.x
+- PyTorch (CPU)

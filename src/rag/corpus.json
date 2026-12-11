@@ -1,0 +1,83 @@
+{
+  "_comment": "Corpus definition read by src/rag/build_index.py. Edit this file and rerun the script to change what the RAG index contains.",
+
+  "excluded_documents": [
+    {"document_id": "PMC13713524", "title": "Landscape and training opportunities in artificial intelligence for biosciences in Latin America", "reason": "Formación en inteligencia artificial, no ecología"},
+    {"document_id": "PMC13663688", "title": "Reply to Fattorini and Borges: Conditional CIs and sensitivity analysis", "reason": "Réplica sobre métodos estadísticos, sin contenido ecológico"},
+    {"document_id": "PMC13360201", "title": "Occurrence of Spirometra mansoni in Domestic Dogs from Rural Ecuador", "reason": "Salud pública veterinaria en Ecuador"},
+    {"document_id": "PMC13514029", "title": "Small vertebrate consumption by capuchin monkeys (Sapajus libidinosus)", "reason": "Especie de Brasil; se confunde con el mono carablanca de Costa Rica (Cebus imitator)"},
+    {"document_id": "PMC13125277", "title": "Spatio-temporal modelling of dengue counts in the Central Valley of Costa Rica", "reason": "Epidemiología del dengue, no ecología"},
+    {"document_id": "PMC13620813", "title": "Two new species of Biscogniauxia (fungi)", "reason": "Hongos fuera de Costa Rica (0 menciones del país)"},
+    {"document_id": "PMC13467765", "title": "The Genus Specklinia Lindl. (Orchidaceae) in Mexico, a Taxonomic Review", "reason": "Orquídeas de México; 37 640 palabras de listas de localidades que dominan la recuperación"},
+    {"document_id": "PMC12996764", "title": "Carbon monoxide dehydrogenase-encoding microorganisms in volcanic astrobiological analogues", "reason": "Astrobiología y microbiología"},
+    {"document_id": "PMC13000751", "title": "Comparative oral health status of two pre-Hispanic archaeological sites in Costa Rica", "reason": "Arqueología y salud oral, mal clasificado como geología"},
+    {"document_id": "PMC13454703", "title": "Root anatomical phenotypes in maize landraces", "reason": "Agronomía del maíz"},
+    {"document_id": "PMC13770711", "title": "Allopatric speciation of Oroperipatus velvet worms driven by Andean orogenesis", "reason": "Gusanos de terciopelo de los Andes, no de Costa Rica"},
+    {"document_id": "PMC13780416", "title": "Applying Two-Eyed Seeing to Pair Indigenous Ecological Calendars in Amazonia", "reason": "Amazonía (0 menciones de Costa Rica)"}
+  ],
+
+  "raw_documents": [
+    {
+      "file": "Sapo dorado.pdf",
+      "document_id": "RAW_sapo_dorado",
+      "title": "Sapo dorado (Incilius periglenes): ficha de especie, bosque nuboso de Monteverde",
+      "category": "flora_fauna",
+      "source": "Fichas de fauna de Costa Rica",
+      "license": "por verificar"
+    },
+    {
+      "file": "GUÍA de plantas comunes de humedale del Area de Conservacion Huetar Norte.pdf",
+      "document_id": "RAW_guia_humedales_huetar_norte",
+      "title": "Guía de plantas comunes de los humedales del Área de Conservación Arenal-Huetar Norte",
+      "authors": "José Esteban Jiménez",
+      "category": "flora_fauna",
+      "source": "SINAC / PNUD",
+      "license": "por verificar"
+    },
+    {
+      "file": "5769-25-Ambientico_294_digital_con-portada.pdf",
+      "document_id": "RAW_ambientico_294",
+      "title": "Ambientico 294 (2025): Restauración ecológica en Costa Rica",
+      "year": "2025",
+      "category": "ecosystems",
+      "source": "Revista Ambientico",
+      "license": "por verificar"
+    },
+    {
+      "file": "fauna_peninsula_nicoya.md",
+      "document_id": "RAW_fauna_peninsula_nicoya",
+      "title": "Fauna de la península de Nicoya y Costa Rica",
+      "category": "flora_fauna",
+      "source": "nicoyapeninsula.com (resumen traducido)",
+      "url": "https://nicoyapeninsula.com",
+      "license": "por verificar",
+      "split": "sections"
+    },
+    {
+      "file": "extinct_animals.md",
+      "document_id": "RAW_extinct_animals",
+      "title": "Extinct Animals: Causes, Environment and Ecological Niche",
+      "category": "conservation",
+      "source": "Compilación del equipo",
+      "license": "por verificar",
+      "split": "sections"
+    },
+    {
+      "file": "antibiotics_discovery.md",
+      "document_id": "RAW_antibiotics_discovery",
+      "title": "Antibiotics: Where They Were Found, How They Were Discovered and Their Natural Ecosystem Purpose",
+      "category": "ecosystems",
+      "source": "Compilación del equipo",
+      "license": "por verificar",
+      "split": "sections"
+    }
+  ],
+
+  "_excluded_raw_comment": "Files in data/raw/ kept out of the RAG index on purpose. They are still used in the fine-tuning dataset (dataset_entrevistas.jsonl). Interviews are conversational: their chunks matched many questions and pulled answers into tangents (pizotes in a question about monkeys). build_index.py ignores this list; it is documentation only.",
+  "excluded_raw_files": [
+    "adminrevistas,+12-Casas-Entrevista.pdf",
+    "jane_es.txt",
+    "steven_es.txt",
+    "synthetic_examples.json"
+  ]
+}

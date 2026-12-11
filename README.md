@@ -251,7 +251,9 @@ cp .env.example .env        # sets ADAPTER_PATH; without it the base model runs
 streamlit run app/streamlit_app.py
 ```
 
-Run the command from the repository root. The app opens at http://localhost:8501. The sidebar lets you turn RAG on and off and set the number of fragments and the minimum similarity (default 0.78, from `RAG_MIN_SCORE`).
+Run the command from the repository root. The app opens at http://localhost:8501. The sidebar lets you turn RAG on and off and set the number of fragments and the minimum similarity (default 0.82, from `RAG_MIN_SCORE`).
+
+To change which documents are indexed, edit `src/rag/corpus.json` and rebuild the index with `python -m src.rag.build_index`. See `docs/RAG_Methodology.md`.
 
 ## 👨‍💻 Team Members
 
